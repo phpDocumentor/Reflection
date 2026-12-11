@@ -1771,16 +1771,16 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.24.0",
+            "version": "7.31.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "de4a98664a9823c01a00dd9ad471095c0e001039"
+                "reference": "7d4f3b2122b43c132d8f0dfce48af90bc55b5db0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/de4a98664a9823c01a00dd9ad471095c0e001039",
-                "reference": "de4a98664a9823c01a00dd9ad471095c0e001039",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/7d4f3b2122b43c132d8f0dfce48af90bc55b5db0",
+                "reference": "7d4f3b2122b43c132d8f0dfce48af90bc55b5db0",
                 "shasum": ""
             },
             "require": {
@@ -1800,9 +1800,9 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.24.0"
+                "source": "https://github.com/psalm/phar/tree/7.31.0"
             },
-            "time": "2026-11-29T01:32:01+00:00"
+            "time": "2026-12-08T00:49:38+00:00"
         },
         {
             "name": "sebastian/cli-parser",
