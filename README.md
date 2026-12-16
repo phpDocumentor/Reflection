@@ -50,13 +50,11 @@ An easy way to do this is by including the [composer] autoloader as shown here:
 
     include 'vendor/autoload.php';
 
-Once that is done you can use the `createInstance()` method of the `\phpDocumentor\Reflection\Php\ProjectFactory` class to instantiate a new project factory and 
-pre-configure it with sensible defaults. Optional you can specify the parser version that shall be used as an argument of `createInstance()`.
-By default the php7 parser is prefered. And php5 is used as a fallback. See the [documentation of phpparser] for more info.
-    
+Use `ProjectFactory::createInstance()` to create a factory with the default strategies.
+
     $projectFactory = \phpDocumentor\Reflection\Php\ProjectFactory::createInstance();
 
-At this point we are ready to analyze your complete project or just one file at the time. Just pass an array of file paths to the `create` method of the project factory.
+Wrap each source file in a `LocalFile` and pass the project name and the array of files to `create()`.
 
     $projectFiles = [new \phpDocumentor\Reflection\File\LocalFile('tests/example.file.php')];
     $project = $projectFactory->create('My Project', $projectFiles);
@@ -70,4 +68,3 @@ all namespaces and packages as a hierarchical tree.
 [PSR-4]:                   http://php-fig.com
 [example]:                 example.php
 [composer]:                http://getcomposer.org
-[documentation of phpparser]: https://github.com/nikic/PHP-Parser/blob/master/UPGRADE-2.0.md#creating-a-parser-instance 
