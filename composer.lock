@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "732f69de7a57f6a5ab4c68b87cbc550b",
+    "content-hash": "009b70e628be92b469ab6c1e10d579d3",
     "packages": [
         {
             "name": "doctrine/deprecations",
@@ -3025,7 +3025,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "8.2.*|8.3.*|8.4.*|8.5.*",
+        "php": "8.2.*|8.3.*|8.4.*|8.5.*|8.6.*",
         "composer-runtime-api": "^2"
     },
     "platform-dev": {},
