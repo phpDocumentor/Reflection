@@ -21,6 +21,7 @@ use phpDocumentor\Reflection\Php\ProjectFactoryStrategies;
 use phpDocumentor\Reflection\Types\Context;
 use PhpParser\Comment\Doc;
 use PhpParser\Node\Arg;
+use PhpParser\Node\ArgPlaceholder;
 use PhpParser\Node\Expr\Exit_;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Name;
@@ -129,6 +130,22 @@ final class DefineTest extends TestCase
         $constant = current($file->getConstants());
         $this->assertConstant($constant, '');
         $this->assertSame($docBlock, $constant->getDocBlock());
+    }
+
+    public function testCreateWithArgumentPlaceholder(): void
+    {
+        $constantStub = new Expression(
+            new FuncCall(
+                new Name('define'),
+                [new ArgPlaceholder(), new Arg(new String_('a'))],
+            ),
+        );
+        $file = new FileElement('hash', 'path');
+        $contextStack = self::createContext()->push($file);
+
+        $this->fixture->create($contextStack, $constantStub, new ProjectFactoryStrategies([]));
+
+        $this->assertSame([], $file->getConstants());
     }
 
     private function buildDefineStub(string $namespace = ''): Expression

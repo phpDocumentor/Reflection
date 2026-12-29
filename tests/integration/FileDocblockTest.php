@@ -80,6 +80,20 @@ final class FileDocblockTest extends TestCase
         );
     }
 
+    public function testArgumentPlaceholderDefineIsIgnored() : void
+    {
+        $fileName = __DIR__ . '/data/GlobalFiles/argument_placeholder.php';
+        $project = $this->fixture->create(
+            'MyProject',
+            [new LocalFile($fileName)]
+        );
+
+        $this->assertCount(
+            0,
+            $project->getFiles()[$fileName]->getConstants()
+        );
+    }
+
     public function testFileWithInlineFunction() : void
     {
         $fileName =  __DIR__ . '/data/GlobalFiles/inline_function.php';
