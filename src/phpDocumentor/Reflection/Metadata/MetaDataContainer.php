@@ -13,9 +13,7 @@ declare(strict_types=1);
 
 namespace phpDocumentor\Reflection\Metadata;
 
-/**
- * @api
- */
+/** @api */
 interface MetaDataContainer
 {
     public function addMetadata(Metadata $metadata): void;

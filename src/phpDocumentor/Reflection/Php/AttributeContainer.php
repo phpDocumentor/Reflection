@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace phpDocumentor\Reflection\Php;
 
-/**
- * @api
- */
+/** @api */
 interface AttributeContainer
 {
     public function addAttribute(Attribute $attribute): void;

@@ -7,11 +7,8 @@ namespace phpDocumentor\Reflection\Types;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\GroupUse;
 use PhpParser\Node\Stmt\Use_;
-use PhpParser\Node\Stmt\UseUse;
 
 use function array_filter;
-use function array_map;
-use function array_merge;
 use function in_array;
 
 /** @internal */
@@ -24,21 +21,16 @@ abstract class BaseToContext
      */
     protected static function flattenUsage(array $usages): array
     {
-        return array_merge([], ...array_merge([], ...array_map(
-            static fn ($use): array => array_map(
-                static function (Node\UseItem|UseUse $useUse) use ($use): array {
-                    if ($use instanceof GroupUse) {
-                        return [
-                            (string) $useUse->getAlias() => $use->prefix->toString() . '\\' . $useUse->name->toString(),
-                        ];
-                    }
+        $result = [];
+        foreach ($usages as $use) {
+            foreach ($use->uses as $useUse) {
+                $result[(string) $useUse->getAlias()] = $use instanceof GroupUse
+                    ? $use->prefix->toString() . '\\' . $useUse->name->toString()
+                    : $useUse->name->toString();
+            }
+        }
 
-                    return [(string) $useUse->getAlias() => $useUse->name->toString()];
-                },
-                $use->uses,
-            ),
-            $usages,
-        )));
+        return $result;
     }
 
     /**
