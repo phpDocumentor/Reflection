@@ -76,6 +76,8 @@ final class Expression
      * generate a placeholder.
      *
      * @param string $name a string identifying the element for which the placeholder is generated.
+     *
+     * @psalm-suppress WeakHash MD5 is used only for deterministic placeholder names.
      */
     public static function generatePlaceholder(string $name): string
     {
