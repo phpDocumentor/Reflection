@@ -25,6 +25,8 @@ use function sprintf;
 
 /**
  * Represents a local file on the file system.
+ *
+ * @api
  */
 final class LocalFile implements File
 {

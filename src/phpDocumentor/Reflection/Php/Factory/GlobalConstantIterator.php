@@ -56,6 +56,8 @@ final class GlobalConstantIterator implements Iterator
 
     /**
      * Returns the name of the current constant.
+     *
+     * @api
      */
     public function getName(): string
     {

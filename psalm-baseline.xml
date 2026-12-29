@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
-  <file src="src/phpDocumentor/Reflection/File/LocalFile.php">
-    <UnusedClass>
-      <code><![CDATA[LocalFile]]></code>
-    </UnusedClass>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Metadata/MetaDataContainer.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[addMetadata]]></code>
-      <code><![CDATA[getMetadata]]></code>
-    </PossiblyUnusedMethod>
-  </file>
   <file src="src/phpDocumentor/Reflection/Middleware/ChainFactory.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$lastCallable]]></code>
@@ -32,11 +21,6 @@
     <PossiblyNullOperand>
       <code><![CDATA[$part]]></code>
     </PossiblyNullOperand>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/AttributeContainer.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getAttributes]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/Class_.php">
     <ImplicitToStringCast>

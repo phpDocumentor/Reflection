@@ -64,6 +64,8 @@ final class ClassConstantIterator implements Iterator
 
     /**
      * Returns the name of the current constant.
+     *
+     * @api
      */
     public function getName(): string
     {
@@ -83,6 +85,8 @@ final class ClassConstantIterator implements Iterator
 
     /**
      * returns true when the current property is public.
+     *
+     * @api
      */
     public function isPublic(): bool
     {

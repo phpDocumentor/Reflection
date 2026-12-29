@@ -46,6 +46,8 @@ use const PHP_INT_MAX;
 
 /**
  * Factory class to transform files into a project description.
+ *
+ * @api
  */
 final class ProjectFactory implements ProjectFactoryInterface
 {
