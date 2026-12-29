@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace phpDocumentor\Reflection\Php\Factory;
 
+use EliasHaeussler\PHPUnitAttributes\Attribute\RequiresPackage;
 use phpDocumentor\Reflection\DocBlock as DocBlockDescriptor;
 use phpDocumentor\Reflection\DocBlockFactoryInterface;
 use phpDocumentor\Reflection\Php\Constant as ConstantDescriptor;
@@ -132,6 +133,7 @@ final class DefineTest extends TestCase
         $this->assertSame($docBlock, $constant->getDocBlock());
     }
 
+    #[RequiresPackage('nikic/php-parser', '>= 5.9')]
     public function testCreateWithArgumentPlaceholder(): void
     {
         $constantStub = new Expression(
