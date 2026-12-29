@@ -25,6 +25,8 @@ use function sprintf;
 
 /**
  * Represents a local file on the file system.
+ *
+ * @api
  */
 final class LocalFile implements File
 {
@@ -53,6 +55,10 @@ final class LocalFile implements File
 
     /**
      * Returns md5 hash of the file.
+     *
+     * MD5 is used as a non-cryptographic checksum and is not used for security.
+     *
+     * @psalm-suppress WeakHash
      */
     #[Override]
     public function md5(): string

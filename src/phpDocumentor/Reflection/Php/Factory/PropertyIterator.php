@@ -176,6 +176,8 @@ final class PropertyIterator implements Iterator
 
     /**
      * returns the name of the current property.
+     *
+     * @api
      */
     public function getName(): string
     {

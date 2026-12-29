@@ -21,11 +21,10 @@ use function sprintf;
 
 final class ChainFactory
 {
-    /** @param Middleware[] $middlewareList */
+    /** @param array<array-key, mixed> $middlewareList */
     public static function createExecutionChain(array $middlewareList, callable $lastCallable): callable
     {
         while ($middleware = array_pop($middlewareList)) {
-            // @phpstan-ignore instanceof.alwaysTrue (runtime guard for invalid callers despite @param Middleware[])
             if (!$middleware instanceof Middleware) {
                 throw new InvalidArgumentException(
                     sprintf(

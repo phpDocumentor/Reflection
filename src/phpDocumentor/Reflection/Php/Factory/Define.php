@@ -25,6 +25,7 @@ use phpDocumentor\Reflection\Php\StrategyContainer;
 use phpDocumentor\Reflection\Php\ValueEvaluator\ConstantEvaluator;
 use PhpParser\ConstExprEvaluationException;
 use PhpParser\Node\Arg;
+use PhpParser\Node\ArgPlaceholder;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Name;
@@ -95,8 +96,11 @@ final class Define extends AbstractFactory
 
         [$name, $value] = $expression->args;
 
-        //We cannot calculate the name of a variadic consuming define.
-        if ($name instanceof VariadicPlaceholder || $value instanceof VariadicPlaceholder) {
+        // We cannot calculate the name or value of a define with a placeholder argument.
+        if (
+            $name instanceof VariadicPlaceholder || $name instanceof ArgPlaceholder
+            || $value instanceof VariadicPlaceholder || $value instanceof ArgPlaceholder
+        ) {
             return null;
         }
 

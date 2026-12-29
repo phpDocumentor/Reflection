@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace phpDocumentor\Reflection\Metadata;
 
+/** @api */
 interface Metadata
 {
     public function key(): string;

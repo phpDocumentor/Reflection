@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace integration;
 
+use EliasHaeussler\PHPUnitAttributes\Attribute\RequiresPackage;
 use phpDocumentor\Reflection\File\LocalFile;
 use phpDocumentor\Reflection\Php\ProjectFactory;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -77,6 +78,21 @@ final class FileDocblockTest extends TestCase
         $this->assertCount(
             1,
             $project->getFiles()[$fileName]->getFunctions()
+        );
+    }
+
+    #[RequiresPackage('nikic/php-parser', '>= 5.9')]
+    public function testArgumentPlaceholderDefineIsIgnored() : void
+    {
+        $fileName = __DIR__ . '/data/GlobalFiles/argument_placeholder.php';
+        $project = $this->fixture->create(
+            'MyProject',
+            [new LocalFile($fileName)]
+        );
+
+        $this->assertCount(
+            0,
+            $project->getFiles()[$fileName]->getConstants()
         );
     }
 

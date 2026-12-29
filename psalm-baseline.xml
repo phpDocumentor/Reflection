@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="6.16.1@f1f5de594dc76faf8784e02d3dc4716c91c6f6ac">
-  <file src="src/phpDocumentor/Reflection/File/LocalFile.php">
-    <UnusedClass>
-      <code><![CDATA[LocalFile]]></code>
-    </UnusedClass>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Metadata/MetaDataContainer.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[addMetadata]]></code>
-      <code><![CDATA[getMetadata]]></code>
-    </PossiblyUnusedMethod>
-  </file>
   <file src="src/phpDocumentor/Reflection/Middleware/ChainFactory.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$lastCallable]]></code>
@@ -29,28 +18,9 @@
       <code><![CDATA[$node->name]]></code>
       <code><![CDATA[$part]]></code>
     </ImplicitToStringCast>
-    <MixedPropertyTypeCoercion>
-      <code><![CDATA[new SplDoublyLinkedList()]]></code>
-    </MixedPropertyTypeCoercion>
     <PossiblyNullOperand>
       <code><![CDATA[$part]]></code>
     </PossiblyNullOperand>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/AttributeContainer.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getAttributes]]></code>
-    </PossiblyUnusedMethod>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/ClassConstant.php">
-    <PossiblyUndefinedMethod>
-      <code><![CDATA[addConstant]]></code>
-    </PossiblyUndefinedMethod>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/ClassConstantIterator.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getName]]></code>
-      <code><![CDATA[isPublic]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/Class_.php">
     <ImplicitToStringCast>
@@ -61,27 +31,11 @@
     <ImplicitToStringCast>
       <code><![CDATA[$methodContainer->getFqsen()]]></code>
     </ImplicitToStringCast>
-    <RedundantCondition>
-      <code><![CDATA[$param->hooks]]></code>
-    </RedundantCondition>
-    <TypeDoesNotContainType>
-      <code><![CDATA[[]]]></code>
-    </TypeDoesNotContainType>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/GlobalConstantIterator.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getName]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/IfStatement.php">
     <ClassMustBeFinal>
       <code><![CDATA[IfStatement]]></code>
     </ClassMustBeFinal>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/Method.php">
-    <UndefinedMethod>
-      <code><![CDATA[addMethod]]></code>
-    </UndefinedMethod>
   </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/Namespace_.php">
     <MixedAssignment>
@@ -93,11 +47,6 @@
       <code><![CDATA[Noop]]></code>
     </ClassMustBeFinal>
   </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/Property.php">
-    <UndefinedMethod>
-      <code><![CDATA[addProperty]]></code>
-    </UndefinedMethod>
-  </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/PropertyBuilder.php">
     <PropertyNotSetInConstructor>
       <code><![CDATA[$endLocation]]></code>
@@ -105,11 +54,6 @@
       <code><![CDATA[$startLocation]]></code>
       <code><![CDATA[$type]]></code>
     </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/Factory/PropertyIterator.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getName]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="src/phpDocumentor/Reflection/Php/Factory/Reducer/Attribute.php">
     <RedundantCondition>
@@ -138,15 +82,6 @@
       <code><![CDATA[$namespace->getFqsen()]]></code>
       <code><![CDATA[$namespace->getFqsen()]]></code>
     </ImplicitToStringCast>
-    <PossiblyUnusedMethod>
-      <code><![CDATA[addStrategy]]></code>
-      <code><![CDATA[createInstance]]></code>
-    </PossiblyUnusedMethod>
-  </file>
-  <file src="src/phpDocumentor/Reflection/Php/ProjectFactoryStrategies.php">
-    <MixedPropertyTypeCoercion>
-      <code><![CDATA[new SplPriorityQueue()]]></code>
-    </MixedPropertyTypeCoercion>
   </file>
   <file src="src/phpDocumentor/Reflection/Types/NamespaceNodeToContext.php">
     <ClassMustBeFinal>
