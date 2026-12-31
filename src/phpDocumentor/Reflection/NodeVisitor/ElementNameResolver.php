@@ -66,6 +66,11 @@ final class ElementNameResolver extends NodeVisitorAbstract
     #[Override]
     public function leaveNode(Node $node)
     {
+        if ($node instanceof Class_ && $node->name === null) {
+            // Anonymous classes are not entered (see enterNode), so there is no part to pop.
+            return null;
+        }
+
         switch ($node::class) {
             case Namespace_::class:
             case Class_::class:
@@ -99,6 +104,8 @@ final class ElementNameResolver extends NodeVisitorAbstract
         switch ($node::class) {
             case Namespace_::class:
                 if ($node->name === null) {
+                    // leaveNode() pops a part for every namespace, so the global namespace needs one as well.
+                    $this->resetState('\\');
                     break;
                 }
 
